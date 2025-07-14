@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>RECKER | Minimal Neon Portfolio</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Staatliches&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --crimson: #e60026;
+      --black: #0a0a0a;
+      --white: #fafafa;
+      --neon: #00ffc3;
+      --font-main: 'Staatliches', Arial, sans-serif;
+      --transition: 0.3s cubic-bezier(.7,-0.2,.3,1.2);
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-main);
+      background: var(--black);
+      color: var(--white);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    #hero {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #gojo-bg {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      z-index: 1;
+      opacity: 0.74;
+      filter: brightness(0.37) saturate(1.11) contrast(1.09);
+      mask-image: radial-gradient(ellipse 74% 70% at 54% 66%, #000 70%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 74% 70% at 54% 66%, #000 70%, transparent 100%);
+      pointer-events: none;
+      transition: filter .5s;
+    }
+    /* Animated background gradient waves (minimal, neon hint) */
+    .bg-anim {
+      position: absolute;
+      z-index: 2;
+      left: 0; top: 0; width: 100vw; height: 100vh;
+      pointer-events: none;
+      mix-blend-mode: lighten;
+      opacity: 0.23;
+      background: none;
+    }
+    .wave1, .wave2 {
+      position: absolute;
+      width: 130vw;
+      height: 65vh;
+      left: -15vw;
+      filter: blur(50px) opacity(0.31);
+      border-radius: 45% 55% 50% 60% / 50% 40% 60% 50%;
+      animation: moveWave1 14s ease-in-out infinite alternate;
+      background: linear-gradient(120deg, var(--crimson) 15%, var(--neon) 90%, transparent 100%);
+    }
+    .wave2 {
+      width: 120vw;
+      height: 68vh;
+      left: -10vw;
+      top: 34vh;
+      z-index: 1;
+      filter: blur(70px) opacity(0.22);
+      background: linear-gradient(110deg, var(--neon) 0%, var(--crimson) 70%, transparent 100%);
+      animation: moveWave2 18s ease-in-out infinite alternate;
+    }
+    @keyframes moveWave1 {
+      0% { transform: translateX(0) scale(1.1,1.05);}
+      50% { transform: translateX(7vw) scale(1.15,1.1);}
+      100% { transform: translateX(-10vw) scale(1.19,1.15);}
+    }
+    @keyframes moveWave2 {
+      0% { transform: translateY(0) scale(1.02,1.05);}
+      40% { transform: translateY(-20px) scale(1.09,1.1);}
+      100% { transform: translateY(60px) scale(1.13,1.15);}
+    }
+    /* Neon divider */
+    .cyber-divider {
+      width: 62vw; max-width: 700px;
+      height: 2.5px;
+      background: linear-gradient(90deg, var(--crimson) 0 33%, var(--neon) 75% 100%);
+      box-shadow: 0 0 9px var(--neon), 0 0 7px var(--crimson);
+      margin: 2vw auto 2vw auto;
+      border-radius: 4px;
+      opacity: 0.6;
+      animation: barGlow 1.7s infinite alternate linear;
+    }
+    @keyframes barGlow {
+      0% { filter: brightness(1);}
+      100% { filter: brightness(1.13) drop-shadow(0 0 8px var(--neon));}
+    }
+    .header-content {
+      position: relative;
+      z-index: 5;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    #dark-toggle {
+      position: absolute;
+      right: 2vw;
+      top: 3vh;
+      background: rgba(0,0,0,0.55);
+      border: none;
+      border-radius: 50%;
+      color: var(--neon);
+      cursor: pointer;
+      outline: none;
+      padding: 7px;
+      z-index: 5;
+      box-shadow: 0 0 8px var(--crimson);
+      pointer-events: auto;
+      font-size: 1.3em;
+      transition: background 0.25s;
+    }
+    body.dark #dark-toggle {
+      background: rgba(230,0,38,0.18);
+      color: var(--crimson);
+    }
+    #myname {
+      font-size: clamp(2.7rem, 7vw, 6.2rem);
+      text-align: center;
+      color: var(--crimson);
+      letter-spacing: 0.13em;
+      font-family: var(--font-main);
+      font-weight: bold;
+      margin-top: 0.7em;
+      margin-bottom: .30em;
+      border-bottom: 2px solid var(--crimson);
+      display: inline-block;
+      position: relative;
+      background: none;
+      text-shadow: 
+        0 2px 8px var(--crimson),
+        0 0 1px #fff,
+        2px 0 1px #0a0a0a,
+        -2px 0 1px #000;
+      animation: nameAppear 1.3s cubic-bezier(.82,-0.02,.17,1.01);
+      filter: brightness(1) drop-shadow(0 0 12px var(--crimson));
+      transition: filter .25s;
+    }
+    #myname:hover {
+      filter: brightness(1.18) drop-shadow(0 0 20px var(--neon));
+    }
+    @keyframes nameAppear {
+      0% { opacity: 0; filter: blur(9px) brightness(1.8);}
+      95% { opacity: 1;}
+      100% { opacity: 1; filter: blur(0) brightness(1);}
+    }
+    /* About Section Animation */
+    #about-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 55vh;
+      margin-bottom: 3vh;
+      transition: opacity 0.8s;
+      opacity: 1;
+      pointer-events: all;
+      z-index: 30;
+      position: relative;
+    }
+    .about-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 2.1rem;
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      color: var(--crimson);
+      font-family: var(--font-main);
+      text-align: center;
+      text-shadow: 0 2px 8px #e60026cc, 0 1px 2px #000, 0 0 7px var(--crimson);
+      letter-spacing: 0.03em;
+      margin: 0 auto;
+      max-width: 740px;
+      filter: drop-shadow(0 0 10px #e6002640);
+      font-weight: bold;
+    }
+    .about-passion {
+      font-size: 1.08em;
+      font-family: 'Staatliches', Arial, sans-serif;
+      color: var(--crimson);
+      background: linear-gradient(90deg, var(--neon) 30%, var(--crimson) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.06em;
+      text-shadow: 0 2px 18px var(--neon), 0 1px 1px var(--crimson);
+      margin-top: 0.5em;
+      margin-bottom: 0.2em;
+      font-style: italic;
+      filter: brightness(1.06);
+      font-weight: bold;
+      opacity: 0;
+      animation: passionFadeIn 1.7s 2s cubic-bezier(.82,-0.02,.17,1.01) forwards;
+    }
+    @keyframes passionFadeIn {
+      0% { opacity: 0; filter: blur(18px);}
+      60% { opacity: 0.65;}
+      100% { opacity: 1; filter: blur(0);}
+    }
+    .word {
+      opacity: 0;
+      display: inline-block;
+      min-width: 0.4em;
+      animation: wordIn 0.46s cubic-bezier(.57,.21,.46,1.21) forwards;
+      filter: drop-shadow(0 0 4px var(--crimson));
+      will-change: opacity, transform;
+      color: var(--crimson);
+      text-shadow: 2px 0 #0a0a0a, -2px 0 var(--crimson), 0 0 8px var(--crimson);
+      background: transparent;
+      font-weight: bold;
+      transition: color .2s, text-shadow .2s;
+    }
+    .about-lines .word span {
+      color: var(--neon) !important;
+      text-shadow: 0 0 10px var(--crimson), 0 0 8px #000;
+      background: transparent;
+      font-weight: bold;
+      filter: drop-shadow(0 0 10px var(--neon));
+      transition: color .3s, filter .3s;
+    }
+    @keyframes wordIn {
+      0% { opacity: 0; filter: blur(7px) brightness(1.6); transform: scale(1.38) translateY(1.45em) skewX(-5deg);}
+      80% { opacity: 1;}
+      100% { opacity: 1; filter: blur(0) brightness(1.08); transform: scale(1.0) translateY(0) skewX(0);}
+    }
+    .terminal-cursor {
+      display: inline-block;
+      width: 1ch;
+      background: var(--neon);
+      opacity: 0.8;
+      margin-left: 0.12em;
+      animation: blink 0.8s steps(1) infinite, glitch-cursor-move 2s infinite alternate;
+      height: 1.18em;
+      border-radius: 2px;
+      vertical-align: -0.1em;
+      box-shadow: 0 0 11px var(--neon), 0 0 12px var(--crimson);
+    }
+    @keyframes blink {
+      0%, 40% { opacity: 0.85; }
+      41%, 100% { opacity: 0.2; }
+    }
+    @keyframes glitch-cursor-move {
+      0% { transform: translateY(0); }
+      15% { transform: translateY(-2px) scaleX(1.1);}
+      30% { transform: translateY(1.5px) scaleX(0.95);}
+      100% { transform: translateY(-1px);}
+    }
+    /* Socials and footer */
+    footer {
+      background: transparent;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2.1rem 0 1.1rem 0;
+    }
+    .socials {
+      display: flex;
+      gap: 2.1rem;
+      align-items: center;
+      filter: drop-shadow(0 0 2px var(--crimson));
+    }
+    .socials a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(20,5,9,0.75);
+      border: 1.5px solid var(--crimson);
+      box-shadow: 0 0 0 var(--crimson);
+      transition: border-color .18s, box-shadow .2s, background .18s;
+      position: relative;
+    }
+    .socials a:hover {
+      border-color: var(--neon);
+      background: #e6002630;
+      box-shadow: 0 0 11px var(--neon), 0 0 2px #fff;
+    }
+    .socials svg {
+      width: 28px;
+      height: 28px;
+      display: block;
+      fill: #fff;
+      filter: drop-shadow(0 0 5px var(--crimson));
+      transition: fill 0.2s;
+    }
+    .socials a:hover svg {
+      fill: var(--neon);
+      filter: drop-shadow(0 0 13px #fff) drop-shadow(0 0 8px var(--neon));
+    }
+    .contact-link {
+      font-family: var(--font-main);
+      font-size: 1.2rem;
+      color: var(--crimson);
+      text-decoration: underline;
+      margin-left: 1.3rem;
+      transition: color 0.23s;
+      text-shadow: 0 0 8px var(--crimson);
+    }
+    body.dark .contact-link {
+      color: var(--crimson);
+    }
+    .hidden { display: none !important; }
+    @media (max-width: 900px) {
+      #myname { font-size: clamp(1.8rem, 9vw, 4.7rem);}
+      .about-lines { font-size: clamp(1.08rem, 5vw, 2rem);}
+    }
+    @media (max-width: 600px) {
+      .about-lines { font-size: clamp(1.01rem, 7vw, 1.25rem);}
+      .cyber-divider { width: 92vw; }
+      footer { padding-bottom: 1rem;}
+      .socials { gap: 1.2rem;}
+      .socials a { width: 34px; height: 34px;}
+      .socials svg { width: 22px; height: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header id="hero">
+    <div class="bg-anim">
+      <div class="wave1"></div>
+      <div class="wave2"></div>
+    </div>
+    <div class="bg-overlay"></div>
+    <img src="gojo.jpg" alt="Gojo Background" id="gojo-bg">
+    <div class="header-content">
+      <button id="dark-toggle" aria-label="Toggle Dark Mode">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="6" fill="currentColor"/>
+        </svg>
+      </button>
+      <div class="cyber-divider"></div>
+      <h1 id="myname">RECKER</h1>
+      <div class="cyber-divider"></div>
+    </div>
+  </header>
+  <main>
+    <div class="cyber-divider"></div>
+    <section id="about-section">
+      <div class="about-lines" id="about-lines">
+        <!-- Content is injected for animation -->
+      </div>
+    </section>
+    <div class="cyber-divider"></div>
+  </main>
+  <footer>
+    <div class="socials">
+      <a href="https://github.com/" target="_blank" aria-label="GitHub">
+        <!-- GitHub SVG (minimal, bold, with mask for mature look) -->
+        <svg viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.09 3.29 9.41 7.86 10.94.58.11.8-.25.8-.56v-2.1c-3.2.7-3.87-1.39-3.87-1.39-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.27-5.24-5.64 0-1.24.44-2.25 1.16-3.04-.12-.29-.5-1.46.11-3.04 0 0 .95-.3 3.11 1.16.9-.25 1.87-.37 2.83-.37.96 0 1.93.12 2.83.37 2.17-1.46 3.11-1.16 3.11-1.16.61 1.58.23 2.75.11 3.04.72.79 1.16 1.8 1.16 3.04 0 4.38-2.7 5.34-5.26 5.63.41.36.78 1.09.78 2.2v3.27c0 .31.22.67.81.56C20.71 21.41 24 17.09 24 12c0-6.27-5.23-11.5-12-11.5z"/></svg>
+      </a>
+      <a href="https://instagram.com/" target="_blank" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="1.3" fill="currentColor"/></svg>
+      </a>
+      <a href="https://youtube.com/" target="_blank" aria-label="YouTube">
+        <svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="11" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="10,9.5 16,12 10,14.5" fill="currentColor"/></svg>
+      </a>
+      <a href="mailto:your@email.com" class="contact-link">Contact</a>
+    </div>
+  </footer>
+  <script>
+    // --- DARK MODE TOGGLE ---
+    const darkToggle = document.getElementById('dark-toggle');
+    darkToggle.onclick = () => {
+      document.body.classList.toggle('dark');
+      localStorage.setItem('darkMode', document.body.classList.contains('dark'));
+    };
+    if (localStorage.getItem('darkMode') === 'true') {
+      document.body.classList.add('dark');
+    }
+
+    // --- WORD-BY-WORD ABOUT ANIMATION ---
+    const aboutLinesData = [
+      "I am <span>RECKER</span>,",
+      "and I am fluent in <span>Python</span>, <span>HTML</span>, <span>CSS</span>, <span>JS</span>, <span>MySQL</span> &amp; <span>C/C++</span>.",
+      "<span class='about-passion'>Passion for code burns in neon: relentless, creative, and always on the edge of the next breakthrough.</span>"
+    ];
+    const aboutLinesDiv = document.getElementById('about-lines');
+    function splitWords(html) {
+      let arr = [], buf = "", inTag = false;
+      for (let i = 0; i < html.length; ++i) {
+        let char = html[i];
+        if (char === "<") inTag = true;
+        if (char === ">") inTag = false;
+        buf += char;
+        if (!inTag && (char === " " || i === html.length-1)) {
+          arr.push(buf.trim());
+          buf = "";
+        }
+      }
+      return arr.filter(x => x.length > 0);
+    }
+    function animateAboutWords(lines, delay=96) {
+      aboutLinesDiv.innerHTML = "";
+      let totalDelay = 0;
+      lines.forEach((line, lineIdx) => {
+        let lineDiv = document.createElement("div");
+        let words = splitWords(line);
+        words.forEach((word, wordIdx) => {
+          let span = document.createElement("span");
+          span.className = "word";
+          span.style.animationDelay = (totalDelay/1000) + "s";
+          // If it's a <span> (for neon highlight), style for neon
+          if(word.startsWith('<span')) {
+            let neon = document.createElement("span");
+            neon.innerHTML = word.replace(/<span[^>]*>|<\/span>/g, '');
+            neon.style.color = 'var(--neon)';
+            neon.style.textShadow = '0 0 10px var(--neon), 0 0 7px var(--crimson)';
+            neon.style.background = 'none';
+            neon.style.filter = 'drop-shadow(0 0 10px var(--neon))';
+            neon.style.transition = "color .3s, filter .2s";
+            span.appendChild(neon);
+          } else {
+            span.innerHTML = word;
+          }
+          lineDiv.appendChild(span);
+          if (wordIdx < words.length-1) lineDiv.appendChild(document.createTextNode(" "));
+          totalDelay += delay + Math.floor(Math.random()*20);
+        });
+        aboutLinesDiv.appendChild(lineDiv);
+      });
+      let cursor = document.createElement("span");
+      cursor.className = "terminal-cursor";
+      aboutLinesDiv.lastChild.appendChild(cursor);
+      // Animate the about-passion separately (with fadeIn)
+      setTimeout(()=>{
+        let passion = document.querySelector('.about-passion');
+        if(passion) passion.style.opacity = 1;
+      }, totalDelay+300);
+    }
+    setTimeout(()=>{ animateAboutWords(aboutLinesData, 92); }, 600);
+  </script>
+</body>
+</html>
